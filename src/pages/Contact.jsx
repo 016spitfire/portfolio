@@ -96,7 +96,7 @@ export default function Contact() {
             style={{
               padding: '10px 24px',
               background: status === 'sending' ? 'var(--bg-card)' : 'var(--accent)',
-              color: status === 'sending' ? 'var(--text-muted)' : '#fff',
+              color: status === 'sending' ? 'var(--text-muted)' : 'var(--ink)',
               border: '1px solid var(--border)',
               borderRadius: 6,
               fontWeight: 500,

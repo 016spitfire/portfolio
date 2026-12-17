@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
-import { projects } from '../data/projects.js'
-import { currentWork } from '../data/current.js'
+import GameCard from '../components/GameCard.jsx'
+import { games } from '../data/games.js'
 import { loadPosts } from '../lib/parseFrontmatter.js'
 
-const posts = loadPosts()
-const latestPost = posts[0] || null
-const featuredProject = projects.find(p => p.featured) || null
+// The studio's front page: who we are, the games, the latest from the blog.
+const posts = loadPosts().slice(0, 3)
 
-const sectionLabelStyle = {
+const labelStyle = {
   fontSize: '0.72rem',
   fontWeight: 600,
   letterSpacing: '0.1em',
@@ -16,165 +15,43 @@ const sectionLabelStyle = {
   marginBottom: 16,
 }
 
-const dividerStyle = {
-  borderTop: '1px solid var(--border)',
-  marginBottom: 40,
-  marginTop: 40,
-}
-
 export default function Home() {
   return (
-    <div style={{ maxWidth: 680 }}>
-
-      {/* Hero */}
-      <div style={{ marginBottom: 40 }}>
-        <h1 style={{ marginBottom: 12 }}>Spencer Kittle</h1>
-        <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', marginBottom: 24 }}>
-          Frontend Engineer · Systems Designer · Game Maker
-        </p>
-        <p style={{ lineHeight: 1.8, marginBottom: 32 }}>
-          I make tools. Mainly for games, but really for anyone who wants to build their own
-          experience without writing a line of code. Explaining what that means takes about three
-          minutes and usually involves at least one glazed-over expression — so instead, here's
-          the work.
-        </p>
-        <div style={{ display: 'flex', gap: 12 }}>
-          <Link
-            to="/projects"
-            style={{
-              padding: '10px 20px',
-              background: 'var(--accent)',
-              color: '#fff',
-              borderRadius: 6,
-              fontWeight: 500,
-              fontSize: '0.9rem',
-              textDecoration: 'none',
-            }}
-          >
-            See my work
-          </Link>
-          <Link
-            to="/blog"
-            style={{
-              padding: '10px 20px',
-              background: 'var(--bg-card)',
-              color: 'var(--text)',
-              borderRadius: 6,
-              fontWeight: 500,
-              fontSize: '0.9rem',
-              border: '1px solid var(--border)',
-              textDecoration: 'none',
-            }}
-          >
-            Read the blog
-          </Link>
+    <div>
+      {/* The studio */}
+      <section style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
+        <img src="/tinkerer-mark.svg" alt="Tinkerer Games" width={140} height={140} style={{ filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))' }} />
+        <div style={{ flex: 1, minWidth: 260 }}>
+          <h1 className="display" style={{ fontSize: '3rem', marginBottom: 10 }}>Tinkerer Games</h1>
+          <p style={{ fontSize: '1.15rem', lineHeight: 1.7 }}>
+            Hand-drawn puzzle and idle games, all set in Miranor: a world of rivers, guilds and old magic. Small games made with care, for a quiet evening or five minutes on the bus.
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Currently Building */}
-      <div style={dividerStyle} />
-      <div style={{ marginBottom: 40 }}>
-        <p style={sectionLabelStyle}>Currently building</p>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {currentWork.map((item, i) => (
-            <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', color: 'var(--text)', lineHeight: 1.6 }}>
-              <span style={{ color: 'var(--accent)', marginTop: 2, flexShrink: 0 }}>→</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* The games */}
+      <section style={{ marginBottom: 48 }}>
+        <p style={labelStyle}>The games</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          {games.map((g) => <GameCard key={g.id} game={g} />)}
+        </div>
+      </section>
 
-      {/* Latest Post */}
-      {latestPost && (
-        <>
-          <div style={dividerStyle} />
-          <div style={{ marginBottom: 40 }}>
-            <p style={sectionLabelStyle}>Latest post</p>
-            <Link to={`/blog/${latestPost.slug}`} style={{ textDecoration: 'none' }}>
-              <div style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border)',
-                borderRadius: 8,
-                padding: '20px 24px',
-                transition: 'border-color 0.15s',
-              }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--accent-border)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
-              >
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 6 }}>
-                  {latestPost.date}
-                </p>
-                <h2 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-heading)', marginBottom: 8 }}>
-                  {latestPost.title}
-                </h2>
-                {latestPost.excerpt && (
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.65 }}>
-                    {latestPost.excerpt}
-                  </p>
-                )}
-              </div>
-            </Link>
+      {/* The blog */}
+      {posts.length > 0 && (
+        <section>
+          <p style={labelStyle}>From the blog</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {posts.map((p) => (
+              <Link key={p.slug} to={`/blog/${p.slug}`} style={{ display: 'block', padding: '16px 20px', background: 'var(--bg-card)', border: '2px solid var(--border)', borderRadius: 12, textDecoration: 'none' }}>
+                <span className="display" style={{ display: 'block', color: 'var(--text-heading)', fontSize: '1.2rem' }}>{p.title}</span>
+                {p.excerpt && <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: 4 }}>{p.excerpt}</span>}
+              </Link>
+            ))}
           </div>
-        </>
+          <p style={{ marginTop: 16 }}><Link to="/blog">All posts →</Link></p>
+        </section>
       )}
-
-      {/* Featured Project */}
-      {featuredProject && (
-        <>
-          <div style={dividerStyle} />
-          <div>
-            <p style={sectionLabelStyle}>Featured project</p>
-            <Link to={`/projects/${featuredProject.slug}`} style={{ textDecoration: 'none' }}>
-              <div style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border)',
-                borderRadius: 8,
-                padding: '20px 24px',
-                transition: 'border-color 0.15s',
-              }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--accent-border)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                  <h2 style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-heading)', margin: 0 }}>
-                    {featuredProject.name}
-                  </h2>
-                  <span style={{
-                    fontSize: '0.72rem',
-                    fontWeight: 500,
-                    padding: '2px 8px',
-                    borderRadius: 4,
-                    color: '#4ade80',
-                    background: 'rgba(74, 222, 128, 0.1)',
-                    border: '1px solid rgba(74, 222, 128, 0.25)',
-                  }}>
-                    {featuredProject.status}
-                  </span>
-                </div>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.65, marginBottom: 12 }}>
-                  {featuredProject.description}
-                </p>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  {featuredProject.tech.map(t => (
-                    <span key={t} style={{
-                      fontSize: '0.72rem',
-                      color: 'var(--text-muted)',
-                      background: 'var(--bg-surface)',
-                      border: '1px solid var(--border)',
-                      borderRadius: 4,
-                      padding: '2px 7px',
-                    }}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Link>
-          </div>
-        </>
-      )}
-
     </div>
   )
 }

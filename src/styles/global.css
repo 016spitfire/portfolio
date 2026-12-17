@@ -1,14 +1,27 @@
+/* Tinkerer Games: the games' ink-and-wood look on the web (2026-12-17). Warm dark
+   ground, cream text, gold accents, MedievalSharp (the games' display face, OFL,
+   hosted here) for headings. Every page uses these variables. */
+@font-face {
+  font-family: 'MedievalSharp';
+  src: url('/fonts/MedievalSharp.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
-  --bg: #0f0f13;
-  --bg-surface: #16161d;
-  --bg-card: #1c1c25;
-  --border: #2a2a38;
-  --text: #b8b8c8;
-  --text-heading: #e8e8f0;
-  --text-muted: #6b6b80;
-  --accent: #7c6af7;
-  --accent-dim: rgba(124, 106, 247, 0.15);
-  --accent-border: rgba(124, 106, 247, 0.35);
+  --bg: #1a1214;
+  --bg-surface: #241a1a;
+  --bg-card: #2c2020;
+  --border: #4a3628;
+  --text: #e6d8bc;
+  --text-heading: #fff4d6;
+  --text-muted: #a8977c;
+  --accent: #e8b64a;
+  --accent-dim: rgba(232, 182, 74, 0.14);
+  --accent-border: rgba(232, 182, 74, 0.4);
+  --wood: #a8713f;
+  --wood-dark: #7e5130;
+  --ink: #140c10;
+  --display: 'MedievalSharp', Georgia, serif;
 
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 16px;
@@ -26,6 +39,9 @@
 
 body {
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(232, 150, 74, 0.16), transparent 60%),
+    var(--bg);
 }
 
 #root {
@@ -37,7 +53,7 @@ body {
 main {
   flex: 1;
   width: 100%;
-  max-width: 800px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 48px 24px;
 }
@@ -50,6 +66,8 @@ h1, h2, h3 {
 h1 { font-size: 2.5rem; font-weight: 600; }
 h2 { font-size: 1.5rem; font-weight: 500; }
 h3 { font-size: 1.1rem; font-weight: 500; }
+
+.display { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
 
 a {
   color: var(--accent);
@@ -66,4 +84,62 @@ p {
 
 p:last-child {
   margin-bottom: 0;
+}
+
+/* A game's card: its icon, name, line, and where to get it. */
+.game-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.game-card img.icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  border: 3px solid var(--ink);
+  flex-shrink: 0;
+}
+.game-card h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 400; }
+.game-card .sub { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; }
+.game-card .status { color: var(--text-muted); font-size: 0.85rem; margin-top: 10px; }
+.game-card .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* Wooden buttons, like the games'. */
+.btn-wood {
+  display: inline-block;
+  padding: 9px 18px;
+  background: linear-gradient(var(--wood), var(--wood-dark));
+  color: var(--text-heading);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--ink);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+.btn-wood:hover { text-decoration: none; filter: brightness(1.08); }
+.btn-plain {
+  display: inline-block;
+  padding: 9px 16px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.btn-plain:hover { text-decoration: none; border-color: var(--accent-border); }
+
+@media (max-width: 560px) {
+  .game-card { flex-direction: column; }
+  h1 { font-size: 2rem; }
+}
+/* Narrow phones: the mark alone stands for the name, so the links fit. */
+@media (max-width: 440px) {
+  .nav-brand-name { display: none; }
+  .nav-links { gap: 16px !important; }
 }

@@ -141,7 +141,7 @@ export default function InteractiveStories() {
           style={{
             padding: '10px 20px',
             background: 'var(--accent)',
-            color: '#fff',
+            color: 'var(--ink)',
             borderRadius: 6,
             fontWeight: 500,
             fontSize: '0.9rem',

@@ -1,5 +1,14 @@
 # Portfolio Devnotes
 
+## Tinkerer Games overhaul (branch `tinkerer-games-site`, 2026-12-17, not merged or pushed)
+
+The site becomes Tinkerer Games' (castle-games STUDIO_BACKLOG: "the professional work moves behind a quiet 'More work by the developer' link; blog posts come back").
+- **Home (`/`):** the studio: mark, one line, game cards (icon, line, store links once live, support), the three latest blog posts. **Games (`/games`)**, **Support (`/support`)**: each game's help page, privacy, data deletion.
+- **Games listed:** only ones already public (Waywright, Guildhall, Busybodies). Catalogue in `src/data/games.js`; keep it in step with castle-games' `packages/core/src/studio.ts`. Icons in `public/games/` (256 px from each app's `assets/icon.png`).
+- **The developer's pages:** the old home is `/developer` (footer link); About, Projects, Contact and every project page keep their addresses (no broken resume links). A second bar links them when you're on one.
+- **Look:** the games' ink-and-wood palette in `src/styles/global.css` (variables, so every page follows); MedievalSharp hosted in `public/fonts/` (OFL, licence alongside); the mark as `public/tinkerer-mark.svg` (also the favicon).
+- **To decide (Spencer):** merge and push to deploy; whether the blog becomes a "Devlog"; a Facebook link in the footer; when to add Labyrinth and Runeshatter.
+
 ## Where we left off
 
 We agreed to build a gamification / achievement system into the portfolio site. Spencer is sold on the direction. Ready to design and implement when we return.
