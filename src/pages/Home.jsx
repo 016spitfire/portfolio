@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import GameCard from '../components/GameCard.jsx'
+import HeroScene from '../components/art/HeroScene.jsx'
+import { Divider } from '../components/art/parts.jsx'
 import { games } from '../data/games.js'
 import { loadPosts } from '../lib/parseFrontmatter.js'
 
@@ -18,8 +20,11 @@ const labelStyle = {
 export default function Home() {
   return (
     <div>
+      {/* The valley: art made for the site */}
+      <div style={{ marginBottom: 28 }}><HeroScene /></div>
+
       {/* The studio */}
-      <section style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
+      <section style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap', marginBottom: 20 }}>
         <img src="/tinkerer-mark.svg" alt="Tinkerer Games" width={140} height={140} style={{ filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.35))' }} />
         <div style={{ flex: 1, minWidth: 260 }}>
           <h1 className="display" style={{ fontSize: '3rem', marginBottom: 10 }}>Tinkerer Games</h1>
@@ -29,6 +34,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Divider />
+
       {/* The games */}
       <section style={{ marginBottom: 48 }}>
         <p style={labelStyle}>The games</p>
@@ -36,6 +43,8 @@ export default function Home() {
           {games.map((g) => <GameCard key={g.id} game={g} />)}
         </div>
       </section>
+
+      <Divider />
 
       {/* The blog */}
       {posts.length > 0 && (

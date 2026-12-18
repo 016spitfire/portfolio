@@ -86,6 +86,10 @@ p:last-child {
   margin-bottom: 0;
 }
 
+/* A game's card: its painted scene on top, then the card (they share one rounded block). */
+.game-card-wrap { display: flex; flex-direction: column; }
+.game-card-wrap > svg { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; border-bottom-width: 0 !important; }
+.game-card-wrap > .game-card { border-top-left-radius: 0; border-top-right-radius: 0; }
 /* A game's card: its icon, name, line, and where to get it. */
 .game-card {
   display: flex;

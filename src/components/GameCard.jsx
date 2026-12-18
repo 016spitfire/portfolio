@@ -1,6 +1,10 @@
-// One game: its icon, name, line, and where to get it (store links once live).
+import GameScene from './art/GameScene.jsx'
+
+// One game: a painted scene of it (made for the site), its icon, name, line, and where to get it.
 export default function GameCard({ game }) {
   return (
+    <div className="game-card-wrap">
+      <GameScene id={game.id} />
     <div className="game-card">
       <img className="icon" src={game.icon} alt={`${game.name} icon`} />
       <div>
@@ -14,6 +18,7 @@ export default function GameCard({ game }) {
         </div>
         <p className="status">{game.status}</p>
       </div>
+    </div>
     </div>
   )
 }
