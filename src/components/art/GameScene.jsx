@@ -1,8 +1,8 @@
 // A painted scene for each game's card, drawn for the site (never a screenshot).
 import { INK, Shadow, Tree } from './parts.jsx'
 
-const Frame = ({ children, label, sky = ['#8FB7DC', '#F2DDB0'] }) => (
-  <svg viewBox="0 0 400 200" width="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} style={{ display: 'block', height: 'clamp(150px, 28vw, 230px)', borderRadius: 10, border: `3px solid ${INK}` }}>
+const Frame = ({ children, label, sky = ['#8FB7DC', '#F2DDB0'], align = 'xMidYMid' }) => (
+  <svg viewBox="0 0 400 200" width="100%" preserveAspectRatio={`${align} slice`} role="img" aria-label={label} style={{ display: 'block', height: 'clamp(150px, 28vw, 230px)', borderRadius: 10, border: `3px solid ${INK}` }}>
     <defs>
       <linearGradient id={`sky-${label.length}`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor={sky[0]} />
@@ -17,7 +17,9 @@ const Frame = ({ children, label, sky = ['#8FB7DC', '#F2DDB0'] }) => (
 // Waywright: the hired hand turning a channel tile beside the river; a waystone glowing with Majek.
 const Waywright = () => (
   <Frame label="Waywright: channel tiles on a riverbank and a glowing waystone">
+    <path d="M0 96 Q110 70 220 88 Q320 100 400 80 V130 H0 Z" fill="#A9BFA2" stroke={INK} strokeWidth="1.6" opacity="0.8" />
     <path d="M0 120 Q120 90 230 110 Q320 125 400 100 V200 H0 Z" fill="#8DB25E" stroke={INK} strokeWidth="2.5" />
+    <path d="M0 122 Q120 94 230 112" stroke="#B5D58A" strokeWidth="4" fill="none" strokeLinecap="round" opacity="0.7" />
     <path d="M-10 170 C80 150 120 190 210 170 C290 152 330 176 410 160" stroke={INK} strokeWidth="30" fill="none" />
     <path d="M-10 170 C80 150 120 190 210 170 C290 152 330 176 410 160" stroke="#5E95B2" strokeWidth="24" fill="none" />
     <path d="M20 164 q20 -6 40 0 M150 172 q20 -6 40 0 M300 160 q20 -6 40 0" stroke="#D7ECF4" strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -39,12 +41,15 @@ const Waywright = () => (
 
 // Guildhall: the hall's door under its guild banners, a sudoku-grid window lit.
 const Guildhall = () => (
-  <Frame label="Guildhall: the hall's doors under seven guild banners" sky={['#6E8FC0', '#F0C98A']}>
+  <Frame label="Guildhall: the hall's doors under seven guild banners" sky={['#6E8FC0', '#F0C98A']} align="xMidYMin">
     <path d="M0 160 H400 V200 H0 Z" fill="#9A9282" stroke={INK} strokeWidth="2.5" />
     <Shadow cx={200} cy={162} rx={150} />
     <path d="M70 160 V60 H330 V160 Z" fill="#D8C7A0" stroke={INK} strokeWidth="3" />
     <path d="M280 62 H330 V160 H280 Z" fill="#000" opacity="0.14" />
     <path d="M52 62 L200 6 L348 62 Z" fill="#B4553E" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+    <path d="M200 6 L348 62 L280 62 Z" fill="#000" opacity="0.16" />
+    <path d="M60 58 L196 9" stroke="#E07A5E" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+    {[24, 38, 52].map((y) => <path key={y} d={`M${200 - (y - 6) * 2.6} ${y} H${200 + (y - 6) * 2.6}`} stroke="#8E3A2A" strokeWidth="1.4" opacity="0.6" />)}
     <path d="M172 160 V108 Q200 84 228 108 V160 Z" fill="#6B4426" stroke={INK} strokeWidth="2.6" />
     <g transform="translate(200 34)">
       <rect x="-16" y="-14" width="32" height="28" fill="#FFD66B" stroke={INK} strokeWidth="2.4" />

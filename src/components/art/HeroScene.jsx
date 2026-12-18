@@ -36,17 +36,24 @@ export default function HeroScene() {
           <path d="M-56 8 h110" stroke="#E6D7BC" strokeWidth="5" strokeLinecap="round" />
         </g>
       ))}
+      {/* distant mountains, pale with haze */}
+      <path d={`M0 210 L90 150 L150 175 L240 120 L330 168 L420 140 L520 176 L640 128 L760 170 L880 136 L980 172 L1090 132 L${W} 168 V240 H0 Z`} fill="#C9D3CF" stroke="#8C9A94" strokeWidth="1.5" opacity="0.8" />
+      {[[240, 120], [640, 128], [1090, 132]].map(([x, y]) => <path key={x} d={`M${x - 16} ${y + 12} L${x} ${y} L${x + 14} ${y + 10} L${x + 6} ${y + 8} L${x} ${y + 14} Z`} fill="#F4F6F4" opacity="0.9" />)}
       {/* far hills, blue with distance */}
       <path d={`M0 230 Q160 160 330 205 Q500 150 700 200 Q900 160 1060 195 Q1140 180 ${W} 190 V${H} H0 Z`} fill="#A9BFA2" stroke={INK} strokeWidth="2" opacity="0.85" />
       {/* the guildhall on the rise */}
       <path d={`M380 260 Q520 175 700 245 Z`} fill="#8DB25E" />
       <path d={`M0 300 Q220 230 420 262 Q620 210 820 262 Q1000 232 ${W} 268 V${H} H0 Z`} fill="#8DB25E" stroke={INK} strokeWidth="2.5" />
+      <path d={`M240 248 Q340 252 420 262 Q520 240 600 232 Q520 262 430 282 Q330 276 240 248 Z M840 260 Q960 238 ${W} 268 V292 Q1000 270 840 260 Z`} fill="#6E9A47" opacity="0.55" />
+      <path d="M60 282 Q180 246 300 246" stroke="#B5D58A" strokeWidth="5" fill="none" strokeLinecap="round" opacity="0.7" />
       <g transform="translate(560 168)">
         <Shadow cx={10} cy={78} rx={92} />
         <path d="M-70 76 V10 H70 V76 Z" fill="#D8C7A0" stroke={INK} strokeWidth="3" />
         <path d="M30 12 H70 V76 H30 Z" fill="#000" opacity="0.15" />
         <path d="M-82 12 L0 -46 L82 12 Z" fill="#B4553E" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
         <path d="M0 -46 L82 12 L42 12 Z" fill="#000" opacity="0.18" />
+        {[-30, -14, 2].map((y) => <path key={y} d={`M${-60 + (y + 30) * -0.3} ${y} L${60 - (y + 30) * -0.3} ${y}`} stroke="#8E3A2A" strokeWidth="1.6" opacity="0.7" transform={`translate(0 ${y * 0.1})`} />)}
+        <path d="M-76 8 L-2 -42" stroke="#E07A5E" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
         <path d="M-14 76 V44 Q0 30 14 44 V76 Z" fill="#6B4426" stroke={INK} strokeWidth="2.4" />
         {[-48, 32].map((x) => <rect key={x} x={x} y="26" width="16" height="18" rx="3" fill="#FFD66B" stroke={INK} strokeWidth="2" />)}
         {/* guild banners */}
@@ -96,6 +103,30 @@ export default function HeroScene() {
       {[[60, 300, 1.1], [470, 318, 0.9], [720, 300, 1], [1150, 300, 1.1], [1080, 340, 0.8]].map(([x, y, s], i) => <Tree key={i} x={x} y={y} s={s} />)}
       {/* the near meadow and the Tinkerer's workshop */}
       <path d={`M0 ${H} V380 Q300 350 620 372 Q900 392 ${W} 360 V${H} Z`} fill="#6E9A47" stroke={INK} strokeWidth="2.5" />
+      {/* the footpath from the workshop to the market */}
+      <path d="M560 424 C640 404 700 410 760 396 C820 382 880 392 960 372" stroke="#C9AF78" strokeWidth="14" fill="none" strokeLinecap="round" />
+      <path d="M560 424 C640 404 700 410 760 396 C820 382 880 392 960 372" stroke="#E4D3A6" strokeWidth="8" fill="none" strokeLinecap="round" />
+      {/* grass tufts and wildflowers across the near meadow */}
+      {Array.from({ length: 34 }, (_, i) => {
+        const x = 20 + ((i * 97) % 1160), y = 398 + ((i * 53) % 36)
+        return i % 3 ? (
+          <path key={`g${i}`} d={`M${x} ${y} l-3 -9 M${x} ${y} l0 -11 M${x} ${y} l3 -9`} stroke="#4F7A34" strokeWidth="2" strokeLinecap="round" />
+        ) : (
+          <g key={`f${i}`}>
+            <circle cx={x} cy={y - 4} r="3.6" fill={['#FFFFFF', '#F2C94C', '#E87A6B'][i % 3]} stroke={INK} strokeWidth="1" />
+            <circle cx={x} cy={y - 4} r="1.2" fill="#E8B64A" />
+          </g>
+        )
+      })}
+      {/* two villagers at the market */}
+      {[[900, 384, '#2E5E8C'], [930, 380, '#B23A2E']].map(([x, y, c], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <ellipse cx="2" cy="1" rx="10" ry="3" fill="#000" opacity="0.2" />
+          <path d="M-7 0 Q-8 -20 0 -22 Q8 -20 7 0 Z" fill={c} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="0" cy="-27" r="6" fill="#F2D3B0" stroke={INK} strokeWidth="2" />
+          {i === 1 && <path d="M6 -14 q10 -2 10 8 l-6 2 z" fill="#8A5A30" stroke={INK} strokeWidth="1.6" />}
+        </g>
+      ))}
       <g transform="translate(470 352)">
         <Shadow cx={20} cy={70} rx={100} />
         <path d="M-60 70 V0 H90 V70 Z" fill="#C99A62" stroke={INK} strokeWidth="3" />

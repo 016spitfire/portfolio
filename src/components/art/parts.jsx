@@ -36,6 +36,9 @@ export const TownAtNight = () => {
       <circle cx="806" cy="25" r="12" fill="#1a1214" />
       {[[120, 22], [300, 12], [460, 30], [600, 16], [720, 36], [880, 20]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#F3E7C9" opacity="0.8" />)}
       {houses.map(([x, w, h], i) => (
+        <path key={`far${i}`} d={`M${x + 24} 120 V${100 - h * 0.6} L${x + 24 + w / 2} ${88 - h * 0.6} L${x + 24 + w} ${100 - h * 0.6} V120 Z`} fill="#3A2C36" opacity="0.8" />
+      ))}
+      {houses.map(([x, w, h], i) => (
         <g key={i}>
           <path d={`M${x} 120 V${120 - h} L${x + w / 2} ${120 - h - 18} L${x + w} ${120 - h} V120 Z`} fill="#241C22" stroke="#0E0A0C" strokeWidth="2" strokeLinejoin="round" />
           {i % 3 !== 1 && <rect x={x + w / 2 - 5} y={120 - h + 12} width="10" height="11" rx="2" fill="#F2C15E" opacity="0.9" />}
